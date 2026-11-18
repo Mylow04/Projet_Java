@@ -66,7 +66,7 @@ Le joueur choisit un personnage parmi 3 et possède **deux attaques différentes
 | Personnage | Profil | PV | Attaque 1 | Attaque 2 |
 |------------|--------|----|-----------|-----------|
 | Perso 1 | `bts_dev` | 150 | Syntax Error | Boucle Infinie |
-| Perso 2 | `bts_reseau` | 150 | Coupure de switch | rm -rf |
+| Perso 2 | `bts_reseau` | 150 | Coupure de switch | rm -rf* / |
 | Perso 3 | `pas_bts` | 100 | Lancer de clé USB | Cri de panique |
 
 ## 👹 Ennemis
