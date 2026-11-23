@@ -98,9 +98,9 @@ Chaque ennemi ne possède **qu'une seule attaque**.
 
 | Item | Effet | Limite |
 |------|-------|--------|
-| Clé USB | Restaure [x] PV | Jusqu'à 3 |
-| Disque Dur | Restaure [x] PV | 1 seul |
-| USB Killer | Attaque ×2 [sur 1 tour / 1 combat ?] | [ ] |
+| Clé USB | Restaure 25 PV | Jusqu'à 3 |
+| Disque Dur | Restaure 100 PV | 1 seul |
+| USB Killer | Attaque ×2 [sur 1 tour] | 1 seul |
 
 - Utiliser un item retire 1 unité du stock
 - Les PV ne dépassent jamais le maximum
