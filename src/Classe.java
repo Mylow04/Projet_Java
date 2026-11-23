@@ -20,7 +20,13 @@ public enum Classe {
         this.attaque2 = attaque2;
     }
 
-    public int getPv() { return pv; }
-    public Attaque getAttaque1() { return attaque1; }
-    public Attaque getAttaque2() { return attaque2; }
+    public int getPv() {
+        return pv;
+    }
+    public Attaque getAttaque1() {
+        return attaque1;
+    }
+    public Attaque getAttaque2() {
+        return attaque2;
+    }
 }
