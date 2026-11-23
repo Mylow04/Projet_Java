@@ -202,6 +202,58 @@ Tous les arrondis se font **à l'entier inférieur**, une seule fois, à la fin 
 - Achat impossible (pièces ou reliques insuffisantes, limite de stock atteinte) : message explicatif, aucun achat n'est effectué.
 
 ---
+## Déroulement d'une partie 
+```
+DÉMARRAGE
+  ├─ Texte d'intro
+  ├─ Saisie du nom
+  └─ Choix du perso (1 bts_dev / 2 bts_reseau / 3 pas_bts)
+       └─ choix invalide → erreur, on redemande
+
+ÉTAGE 0 : Hall d'accueil
+  ├─ Texte d'ambiance
+  ├─ COMBAT : SQL + NoSQL
+  │    ├─ défaite → GAME OVER
+  │    └─ victoire → +100 pièces, +1 relique
+  └─ Menu : 1 Boutique / 2 Monter à l'étage 1
+       └─ (boutique, puis retour à ce menu)
+
+ÉTAGE 1 : Salle des serveurs
+  ├─ Texte d'ambiance
+  ├─ COMBAT : VMware + Docker
+  │    ├─ défaite → GAME OVER
+  │    └─ victoire → +100 pièces, +1 relique
+  └─ Menu : 1 Boutique / 2 Monter à l'étage 2
+       └─ (boutique, puis retour à ce menu)
+
+ÉTAGE 2 : Cœur du serveur
+  ├─ Accès bloqué si Boss 1 et 2 non vaincus
+  ├─ Dialogue d'Hysterium
+  └─ COMBAT : Hysterium
+       ├─ victoire → écran VICTOIRE
+       └─ défaite → GAME OVER
+
+
+COMBAT (à chaque tour)
+  1. Afficher PV héros / PV ennemis vivants
+  2. Item ? (facultatif, ne consomme pas le tour)
+       Clé USB / Disque Dur / USB Killer / Annuler
+       stock à 0 → erreur
+  3. Attaque : 1 (cible unique) / 2 (tous les ennemis)
+       si 1 → choisir l'ennemi
+  4. Tous les ennemis à 0 PV ? → victoire du combat
+  5. Un ennemi vivant, tiré au hasard, attaque
+  6. PV héros à 0 ? → défaite du combat
+  7. Sinon, tour suivant
+
+
+BOUTIQUE
+  Menu : 1 Cafétéria / 2 MyDil / 3 Sortir
+  ├─ Cafétéria : Clé USB (50 p, max 3) / Disque Dur (150 p, max 1)/ USB Killer (100 p, max 1) / Retour
+  └─ MyDil : ChatGPT (25 p + 1 rel.) / Gemini (30 p + 1 rel.)/ Claude (50 p + 2 rel.) / Retour
+  Achat impossible → message d'erreur, rien n'est débité
+  Un nouvel équipement remplace l'ancien
+```
 
 ## ✅ Tests unitaires (JUnit 5)
 
