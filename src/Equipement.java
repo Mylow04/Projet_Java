@@ -10,7 +10,15 @@ public class Equipement {
         this.prix = prix;
     }
 
-    public String getNom() { return nom; }
-    public double getMultiplicateur() { return multiplicateur; }
-    public int getPrix() { return prix; }
+    public String getNom() {
+        return nom;
+    }
+
+    public double getMultiplicateur() {
+        return multiplicateur;
+    }
+
+    public int getPrix() {
+        return prix;
+    }
 }
