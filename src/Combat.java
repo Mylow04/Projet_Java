@@ -9,7 +9,7 @@ public class Combat {
         Attaque attaque1 = joueur.getClasse().getAttaque1();
         Attaque attaque2 = joueur.getClasse().getAttaque2();
 
-        while (joueur.estVivant() && ennemisRestants(ennemis)) {
+        while (joueur.estVivant() && ennemisRestants(ennemis)) { // boucle tant que vivant ou ennemis encore la
             // Affichage de l'état du combat
             System.out.println("\n--- Nouveau tour ---");
             System.out.println(joueur);
@@ -21,15 +21,18 @@ public class Combat {
 
             int choix = 0; // remis à 0 à chaque tour
 
-            while (choix != 1 && choix != 2) {
+            while (choix != 1 && choix != 2) { // boucle pour si mauvais choix rentrer
                 // Tour du joueur
                 System.out.println("1. " + attaque1.getNom() + " (" + attaque1.getDegats() + " dégâts, 1 cible)");
                 System.out.println("2. " + attaque2.getNom() + " (" + attaque2.getDegats() + " dégâts, tous les ennemis)");
                 System.out.print("Choisissez votre attaque : ");
                 choix = scanner.nextInt();
 
+                //ajouter le choix des items
+
+
                 if (choix == 1) {
-                    Ennemi cible = premierVivant(ennemis);
+                    Ennemi cible = premierVivant(ennemis); // maybe remplacer par choix du joueur sur qui attaquer
                     cible.subirDegats(attaque1.getDegats());
                     System.out.println(attaque1.getNom());
                     System.out.println(cible.getNom() + " : -" + attaque1.getDegats() + " PV");
@@ -47,7 +50,7 @@ public class Combat {
             }
 
             // Tour des ennemis
-            for (Ennemi e : ennemis) {
+            for (Ennemi e : ennemis) { //choisir qu'un seul miniboss
                 if (e.estVivant() && joueur.estVivant()) {
                     joueur.subirDegats(e.getDegats());
                     System.out.println(e.getAttaque().getNom());
@@ -57,10 +60,10 @@ public class Combat {
         }
 
         if (joueur.estVivant()) {
-            System.out.println("\nVictoire !");
+            System.out.println("\nVictoire ! Vous avez vaincue tout vos ennemis");
             return true;
         }
-        System.out.println("\nDéfaite...");
+        System.out.println("\nGame Over...");
         return false;
     }
 
