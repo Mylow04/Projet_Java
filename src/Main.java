@@ -15,10 +15,11 @@ void main() {
     String pseudo = scanner.nextString();
 
 
-/*
-// boucle de jeu
-boolean enJeu = true;
-while (enJeu && joueur.estVivant()) {}
-*/
+    /*
+    // boucle de jeu
+    boolean enJeu = true;
+    while (enJeu && joueur.estVivant()) {}
+    */
+
     IO.println("Merci d'avoir jouer à notre jeu");
 }
