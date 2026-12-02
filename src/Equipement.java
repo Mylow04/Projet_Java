@@ -16,13 +16,12 @@ public class Equipement {
     public String getNom() {
         return nom;
     }
+
     public double getMultiplicateur() {
         return multiplicateur;
     }
+
     public int getPrix() {
         return prix;
-    }
-    public int getNb_reliques() {
-        return nb_reliques;
     }
 }
