@@ -1,10 +1,10 @@
-public static void Cafeteria {
+public static void Cafeteria() {
 Scanner scanner = new Scanner(System.in);
 
     IO.println("Vous entrez dans la Cafeteria, et avancez vers les distributeurs ")
 
     boolean fin_choix = false;
-    while fin_choix = false {           // boucle qui répéte jusqu'a ce qu'il veuille sortir du store
+    while (fin_choix == false) {           // boucle qui répéte jusqu'a ce qu'il veuille sortir du store
 
         IO.println("\n" +
                         "\n Voici les choix : " +
@@ -17,64 +17,65 @@ Scanner scanner = new Scanner(System.in);
                         "\n |----------------------------------------------------------|" +
                         "\n [--------------- Tapper retour pour sortir ----------------]" +
                         "\n" +
-                        "\n Vous avez " + getPieces() +" pieces
+                        "\n Vous avez " + this.getPieces() +" pieces !" +
                 "\n Faites votre choix : ");
 
-            String choix = scanner.nextString();
+            String choix = scanner.nextLine();
 
             IO.println("Faites votre choix : ");
 
         boolean choix_valide = false;
-        while choix_valide = false {            // boucle qui redemande tant que le choix est pas valide
-            switch (choix)
-            case A1
-                if ( getPieces() > 150 ){
-                    inventaire.add("Cle_USB");
-                    getPieces() -= 150;
-                    choix_valide = true;
-                }
-                else{
-                    IO.println("Tu n'as pas assez d'argent pour cette Item")
-                }
-                break:
-            case A2
-                if ( getPieces() > 150 ){
-                        inventaire.add("Disque_Dur");
-                        getPieces() -= 150;
+        while (choix_valide == false) {            // boucle qui redemande tant que le choix est pas valide
+            switch (choix) {
+                case "A1"
+                    if (this.getPieces() >= 50) {
+                        this.inventaire.add("Cle_USB");
+                        this.getPieces() -= 50;
                         choix_valide = true;
-                }
-                else{
-                    IO.println("Tu n'as pas assez d'argent pour cette Item")
-                }
-                break;
-            case A3
-                if (getPieces() > 100 ){
-                inventaire.add("USB_Killer");
-                getPieces() -= 100;
-                choix_valide = true;
-                }
-                else{
-                    IO.println("Tu n'as pas assez d'argent pour cette Item")
-                }
-                break;
-            case retour
-                IO.println("Vous ressortez de la Cafeteria")
-                fin_choix = true;
-                choix_valide = true;
-                break;
+                    } else {
+                        IO.println("Tu n'as pas assez d'argent pour cette Item");
+                    }
+                    break;
+                case "A2"
+                    if (this.getPieces() >= 150) {
+                        this.inventaire.add("Disque_Dur");
+                        this.getPieces() -= 150;
+                        choix_valide = true;
+                    } else {
+                        IO.println("Tu n'as pas assez d'argent pour cette Item");
+                    }
+                    break;
+                case "A3"
+                    if (this.getPieces() >= 100) {
+                        inventaire.add("USB_Killer");
+                        this.getPieces() -= 100;
+                        choix_valide = true;
+                    } else {
+                        IO.println("Tu n'as pas assez d'argent pour cette Item");
+                    }
+                    break;
+                case "retour"
+                    IO.println("Vous ressortez de la Cafeteria");
+                    fin_choix = true;
+                    choix_valide = true;
+                    break;
+                default
+                    IO.printLn("Choix invalide");
+                    break;
+            }
         }
     }
 }
 
 
 
-public static void MyDil {
+public static void MyDil() {
 Scanner scanner = new Scanner(System.in);
 
     IO.println("Vous entrez dans Le MyDil, et Ivan vous acceuill, il vous montrer tout son attirail")
 
     boolean fin_choix = false;
-    while fin_choix = false {           // boucle qui répéte jusqu'a ce qu'il veuille sortir du store
+    while (fin_choix == false) {           // boucle qui répéte jusqu'a ce qu'il veuille sortir du store
 
         IO.println("\n" +
                            "\n Voici les choix : " +
@@ -87,50 +88,56 @@ Scanner scanner = new Scanner(System.in);
                            "\n |----------------------------------------------------------------------|" +
                            "\n [----------------------- Tapper retour pour sortir --------------------]" +
                            "\n" +
-                           "\n Vous avez " + getPieces() +" pieces
+                           "\n Vous avez " + this.getPieces() +" pieces !" +
                            "\n Faites votre choix : ");
 
-            String choix = scanner.nextString();
+            String choix = scanner.nextLine();
 
             IO.println("Faites votre choix : ");
 
         boolean choix_valide = false;
-        while choix_valide = false {            // boucle qui redemande tant que le choix est pas valide
+        while (choix_valide == false) {            // boucle qui redemande tant que le choix est pas valide
             switch (choix)
-            case A1
-                if ( getPieces() > 25 && getRelique() ){
+            case "B1"
+                if ( this.getPieces() >= 25 && this.getRelique() >= 1 ){
                 // TODO
-                getPieces() -= 150;
+                this.getPieces() -= 25;
+                this.getRelique() -= 1;
                 choix_valide = true;
                 }
                 else{
-                    IO.println("Tu n'as pas assez d'argent pour cette Item")
+                    IO.println("Tu n'as pas assez d'argent ou de relique pour cette Equipement");
                 }
-                break:
-            case A2
-                if ( getPieces() > 150 ){
+                break;
+            case "B2"
+                if ( this.getPieces() >= 40 && this.getRelique() >= 1 ){
                 //TODO
-                getPieces() -= 150;
+                this.getPieces() -= 40;
+                this.getRelique()-= 1;
                 choix_valide = true;
                 }
                 else{
-                    IO.println("Tu n'as pas assez d'argent pour cette Item")
+                    IO.println("Tu n'as pas assez d'argent ou de relique pour cette Equipement");
                 }
                 break;
-            case A3
-                if (getPieces() > 100 ){
-                inventaire.add("USB_Killer");
-                getPieces() -= 100;
+            case "B3"
+                if ( this.getPieces() >= 50 && this.getRelique() >= 2 ){
+                //TODO
+                this.getPieces() -= 50;
+                this.getRelique()-= 2;
                 choix_valide = true;
                 }
                 else{
-                    IO.println("Tu n'as pas assez d'argent pour cette Item")
+                    IO.println("Tu n'as pas assez d'argent ou de relique pour cette Equipement");
                 }
                 break;
-            case retour
-                IO.println("Vous ressortez de la Cafeteria")
+            case "retour"
+                IO.println("Vous ressortez du Mydil");
                 fin_choix = true;
                 choix_valide = true;
+                break;
+            default
+                IO.println("Choix invalide");
                 break;
         }
     }
