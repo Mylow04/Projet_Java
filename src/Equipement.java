@@ -2,7 +2,7 @@
 public class Equipement {
     private final String nom;
     private final double multiplicateur;
-    private final int prix_pieces;
+    private final int prix;
     private final int nb_reliques;
 
 

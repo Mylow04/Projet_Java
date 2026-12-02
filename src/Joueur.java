@@ -56,17 +56,6 @@ public class Joueur extends Personnage {
         return quantite;
     }
 
-    // Achète un item : renvoie true si l'achat a marché, false sinon
-    public boolean acheter(Item item) {
-        if (pieces < item.getPrix()) {
-            return false;   // pas assez d'argent
-        }
-
-        pieces = pieces - item.getPrix();   // paiment
-        inventaire.add(item);               // ajoute l'item à l'inventaire
-        return true;
-    }
-
     // Utilise un item : renvoie true si ça a marché, false sinon
     public boolean utiliserItem(Item item) {
         if (getQuantiteItem(item) == 0) {
@@ -86,19 +75,6 @@ public class Joueur extends Personnage {
 
     //pour l'équipement
 
-    // Achète un équipement : le nouveau remplace l'ancien
-    public boolean acheterEquipement(Equipement e) {
-        if (pieces < e.getPrix()) {
-            return false;   // pas assez d'argent
-        }
-        pieces = pieces - e.getPrix();                         // paie
-        equipement = e;                                        // remplace l'ancien
-        pvMax = (int) (classe.getPv() * e.getMultiplicateur()); // les PV max augmentent selon l'équipement
-        pv = (int) (classe.getPv() * e.getMultiplicateur());   // les PV en cours augmentent selon l'équipement
-        return true;
-    }
-
-
     // Ajoute des pièces après victoire combats
     public void gagnerPieces(int montant) {
         pieces = pieces + montant;
@@ -116,6 +92,10 @@ public class Joueur extends Personnage {
 
     public int getPieces() {
         return pieces;
+    }
+
+    public int getRelique() {
+        return reliques;
     }
 
     public Equipement getEquipement() {
