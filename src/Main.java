@@ -12,7 +12,7 @@ void main() {
 
 
     IO.println("Pour commencer veuillez choisir un pseudo : ");
-    String pseudo = scanner.nextString();
+    String pseudo = scanner.nextLine();
 
 
     /*
