@@ -7,13 +7,6 @@ public class Couleur {
     public static final String BLUE   = "\u001B[34m";
     public static final String PURPLE = "\u001B[35m";
     public static final String CYAN   = "\u001B[36m";
+    public static final String BRIGHT_PURPLE = "\u001B[95m";
 
-    // pour fond
-    public static final String BG_RED    = "\u001B[41m";
-    public static final String BG_GREEN  = "\u001B[42m";
-    public static final String BG_YELLOW = "\u001B[43m";
-    public static final String BG_BLUE   = "\u001B[44m";
-    public static final String BG_PURPLE = "\u001B[45m";
-    public static final String BG_CYAN   = "\u001B[46m";
-    public static final String BG_WHITE  = "\u001B[47m";
 }
