@@ -1,4 +1,8 @@
+import java.util.Scanner;
+
 public class Boutique {
+    static Scanner scanner = new Scanner(System.in);
+
     // Items de la cafétéria (nom, type, valeur, prix en pièces, quantité max)
     public static final Item CLE_USB    = new Item("Clé USB", TypeItem.SOIN, 25, 50, 3);
     public static final Item DISQUE_DUR = new Item("Disque Dur", TypeItem.SOIN, 100, 150, 1);
@@ -27,7 +31,7 @@ public class Boutique {
                     "\n\n Vous avez " + joueur.getPieces() + " pièces !" +
                     "\n Faites votre choix : ");
 
-            String choix = Saisie.lireTexte().trim().toUpperCase();
+            String choix = scanner.nextLine();
 
             switch (choix) {
                 case "A1":
@@ -67,7 +71,7 @@ public class Boutique {
                     "\n\n Vous avez " + joueur.getPieces() + " pièces et " + joueur.getRelique() + " reliques !" +
                     "\n Faites votre choix : ");
 
-            String choix = Saisie.lireTexte().trim().toUpperCase();
+            String choix = scanner.nextLine();
 
             switch (choix) {
                 case "B1":
