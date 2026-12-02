@@ -1,13 +1,15 @@
-public class Ennemi extends Personnage{
-    private final int degats;          // une seule attaque tjrs même dégats
-    private final Classe classeFaible; // par rapport au boss le joueur est faible donc le boss met dégats x1.5
-    private final Classe classeForte;  // par rapport au boss donc le boss se prend x2 de dégats
-    private final boolean boss;   // boss ou pas boss
-    private final int recompense; // ce que tu gagne quand il meurt
+public class Ennemi extends Personnage {
+    private final String nomAttaque;
+    private final int degats;          // une seule attaque, toujours les mêmes dégâts
+    private final Classe classeFaible; // le joueur de cette classe reçoit x1.5
+    private final Classe classeForte;  // le joueur de cette classe inflige x2
+    private final boolean boss;
+    private final int recompense;
 
-    public Ennemi(String nom, int pv, int degats, Classe classeFaible, Classe classeForte,
-                  boolean boss, int recompense) {
+    public Ennemi(String nom, int pv, String nomAttaque, int degats, Classe classeFaible,
+                  Classe classeForte, boolean boss, int recompense) {
         super(nom, pv);
+        this.nomAttaque = nomAttaque;
         this.degats = degats;
         this.classeFaible = classeFaible;
         this.classeForte = classeForte;
@@ -15,31 +17,21 @@ public class Ennemi extends Personnage{
         this.recompense = recompense;
     }
 
-    public void attaquer(Joueur joueur) {
+    // Renvoie les dégâts réellement infligés (malus x1.5 si la classe est faible)
+    public int attaquer(Joueur joueur) {
         double d = degats;
-        if (joueur.getClasse() == classeFaible){
+        if (joueur.getClasse() == classeFaible) {
             d *= 1.5;
         }
-        joueur.subirDegats((int) d);
+        int total = (int) d;
+        joueur.subirDegats(total);
+        return total;
     }
 
-    public Classe getClasseFaible() {
-        return classeFaible;
-    }
-
-    public Classe getClasseForte() {
-        return classeForte;
-    }
-
-    public boolean isBoss() {
-        return boss;
-    }
-
-    public int getRecompense() {
-        return recompense;
-    }
-
-    public int getDegats() {
-        return degats;
-    }
+    public String getNomAttaque() { return nomAttaque; }
+    public Classe getClasseFaible() { return classeFaible; }
+    public Classe getClasseForte() { return classeForte; }
+    public boolean isBoss() { return boss; }
+    public int getRecompense() { return recompense; }
+    public int getDegats() { return degats; }
 }
