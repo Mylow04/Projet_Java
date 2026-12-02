@@ -56,6 +56,16 @@ public class Joueur extends Personnage {
         return quantite;
     }
 
+    // Achat à la cafétéria : false si pas assez de pièces ou stock max atteint
+    public boolean acheterItem(Item item) {
+        if (pieces < item.getPrix() || getQuantiteItem(item) >= item.getQuantiteMax()) {
+            return false;
+        }
+        pieces -= item.getPrix();
+        inventaire.add(item);
+        return true;
+    }
+
     // Utilise un item : renvoie true si ça a marché, false sinon
     public boolean utiliserItem(Item item) {
         if (getQuantiteItem(item) == 0) {
@@ -73,7 +83,23 @@ public class Joueur extends Personnage {
         return true;
     }
 
+
     //pour l'équipement
+    // Achat au MyDil : le nouvel équipement REMPLACE l'ancien (non cumulable)
+    public boolean acheterEquipement(Equipement e) {
+        if (pieces < e.getPrix() || reliques < e.getNbReliques()) {
+            return false;
+        }
+        pieces -= e.getPrix();
+        reliques -= e.getNbReliques();
+        equipement = e;
+
+        int nouveauMax = (int) (classe.getPv() * e.getMultiplicateur());
+        int gain = nouveauMax - pvMax;
+        pvMax = nouveauMax;
+        pv = Math.max(1, Math.min(pv + gain, pvMax));
+        return true;
+    }
 
     // Ajoute des pièces après victoire combats
     public void gagnerPieces(int montant) {
