@@ -20,27 +20,59 @@ public class Combat {
                 }
             }
 
-            // Tour du joueur (on redemande tant que le choix est invalide)
-            int choix = 0;
-            while (choix != 1 && choix != 2) {
-                System.out.println("1. " + attaque1.getNom() + " (" + attaque1.getDegats() + " dégâts, 1 cible)");
-                System.out.println("2. " + attaque2.getNom() + " (" + attaque2.getDegats() + " dégâts, tous les ennemis)");
-                choix = lireEntier(scanner, "Choisissez votre attaque : ");
-                if (choix != 1 && choix != 2) {
-                    System.out.println("Choix invalide");
+            // Tour du joueur item (facultatif) puis attaque (on redemande tant que le choix est invalide)
+            boolean reponseValide = false;
+            while (!reponseValide) {
+                System.out.print("Voulez-vous utiliser un item ? (o/n) ");
+                String choixItem = scanner.nextLine().trim();
+
+                switch (choixItem) {
+                    case "o":
+                        if (joueur.getInventaire().isEmpty()) {
+                            IO.println("Votre inventaire est vide, vous ne pouvez rien faire. Courage :)");
+                        } else {
+                            Item item = choisirItem(scanner, joueur, joueur.getInventaire().toArray(new Item[0]));
+                            if (item != null) {   // null = le joueur a tapé 0
+                                System.out.println("Vous utilisez : " + item.getNom());
+                                joueur.utiliserItem(item);
+                            }
+                        }
+                        reponseValide = true;
+                        break;
+                    case "n":
+                        reponseValide = true;
+                        break;
+                    default:
+                        System.out.println("Choix invalide");
                 }
             }
 
-            if (choix == 1) {
-                Ennemi cible = choisirCible(scanner, ennemis);
-                afficherCoup(joueur, attaque1, cible);
-                joueur.attaquer(attaque1, cible);
-            } else {
-                for (Ennemi e : ennemis) {
-                    if (e.estVivant()) {
-                        afficherCoup(joueur, attaque2, e);
-                        joueur.attaquer(attaque2, e);
-                    }
+
+            boolean choixValide = false;
+            while (!choixValide) {
+                System.out.println("1. " + attaque1.getNom() + " (" + attaque1.getDegats() + " dégâts, 1 cible)");
+                System.out.println("2. " + attaque2.getNom() + " (" + attaque2.getDegats() + " dégâts, tous les ennemis)");
+                System.out.print("Choisissez votre attaque : ");
+                String choix = scanner.nextLine().trim();
+
+                switch (choix) {
+                    case "1":
+                        Ennemi cible = choisirCible(scanner, ennemis);
+                        afficherCoup(joueur, attaque1, cible);
+                        joueur.attaquer(attaque1, cible);
+                        choixValide = true;
+                        break;
+                    case "2":
+                        for (Ennemi e : ennemis) {
+                            if (e.estVivant()) {
+                                afficherCoup(joueur, attaque2, e);
+                                joueur.attaquer(attaque2, e);
+                            }
+                        }
+                        choixValide = true;
+                        break;
+                    default:
+                        System.out.println("Choix invalide");
                 }
             }
 
@@ -70,6 +102,31 @@ public class Combat {
         System.out.println(Couleur.CYAN + attaque.getNom() + " sur " + cible.getNom() + " : -" + degats + " PV" + Couleur.RESET);
     }
 
+    // Affiche les items et retourne celui choisi (null si le joueur annule)
+    private static Item choisirItem(Scanner scanner, Joueur joueur, Item[] items) {
+        while (true) {
+            System.out.println("Vous avez dans vos poches :");
+            for (int i = 0; i < items.length; i++) {
+                Item item = items[i];
+                System.out.println((i + 1) + ". " + joueur.getQuantiteItem(item) + " / " + item.getQuantiteMax() + " " + item.getNom());
+            }
+            System.out.println("  0. Annuler");
+            System.out.print("Quel item utiliser ? ");
+            String choix = scanner.nextLine().trim();
+
+            if (choix.equals("0")) {
+                return null;
+            }
+            for (int i = 0; i < items.length; i++) {
+                // on n'accepte que les items qu'il reste
+                if (choix.equals(String.valueOf(i + 1)) && joueur.getQuantiteItem(items[i]) > 0) {
+                    return items[i];
+                }
+            }
+            System.out.println("Choix invalide");
+        }
+    }
+
     // Un seul ennemi vivant : pas de choix. Sinon on demande lequel viser.
     private static Ennemi choisirCible(Scanner scanner, Ennemi[] ennemis) {
         if (nombreVivants(ennemis) == 1) {
@@ -81,22 +138,15 @@ public class Combat {
                     System.out.println("  " + (i + 1) + ". " + ennemis[i].getNom());
                 }
             }
-            int n = lireEntier(scanner, "Quel ennemi attaquer ? ");
-            if (n >= 1 && n <= ennemis.length && ennemis[n - 1].estVivant()) {
-                return ennemis[n - 1];
+            System.out.print("Quel ennemi attaquer ? ");
+            String choix = scanner.nextLine().trim();
+
+            for (int i = 0; i < ennemis.length; i++) {
+                if (ennemis[i].estVivant() && choix.equals(String.valueOf(i + 1))) {
+                    return ennemis[i];
+                }
             }
             System.out.println("Choix invalide");
-        }
-    }
-
-    // Lit un entier sans planter si on tape du texte (renvoie -1)
-    private static int lireEntier(Scanner scanner, String message) {
-        System.out.print(message);
-        String ligne = scanner.nextLine().trim();
-        try {
-            return Integer.parseInt(ligne);
-        } catch (NumberFormatException ex) {
-            return -1;
         }
     }
 
