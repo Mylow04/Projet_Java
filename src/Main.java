@@ -45,7 +45,7 @@ void main() {
                 break;
             case "3":
                 joueur = new Joueur(pseudo ,Classe.NON_BTS );
-                joueur.gagnerPieces(1000);
+                joueur.gagnerPieces(30);
                 classe_valide = true;
                 IO.println("Vous avez intégré la classe NON_BTS, vous disposez d'aucun avantage");
                 break;
