@@ -53,7 +53,6 @@ void main() {
         }
     }
 
-
     while (joueur.estVivant() && boss3 == false ) {
 
         boolean choix_valide = false;
@@ -71,6 +70,7 @@ void main() {
                     "\n | 4 | Cafette | Acheter des Items pour vous aider pendants vos combats                        |" +
                     "\n | 5 | MyDil   | Acheter des Equipements pour vous rendre plus fort                            |" +
                     "\n |---------------------------------------------------------------------------------------------|" +
+                    "\n | 6 | Stat   | Regarder combien de PV il vous reste                                           |" +
                     "\n Faites votre choix : ");
 
             String choix = scanner.nextLine();
@@ -88,7 +88,6 @@ void main() {
                     };
                     if (Combat.lancer(joueur, ennemis1)) {
                         boss1 = true;
-                        joueur.gagnerReliques(1);
                         choix_valide = true;
                         info_boss1 = "| 1 | Etage 1 | Vaicu                       | reward : Déjà récupérer         | avantage dev  |";
                         info_nav = "Ou souhaitez vous aller maintenant ? ";
@@ -106,7 +105,6 @@ void main() {
                     };
                     if (Combat.lancer(joueur, ennemis2)) {
                         boss2 = true;
-                        joueur.gagnerReliques(1);
                         choix_valide = true;
                         info_boss2 = "| 2 | Etage 2 | Vaicu                       | reward : Déjà récupérer         |  avantage res |";
                         info_nav = "Ou souhaitez vous aller maintenant ? ";
@@ -134,10 +132,12 @@ void main() {
                 case "5":
                     Boutique.myDil(joueur);
                     break;
+                case "6":
+                    IO.println("Il vous reste : " + Couleur.BLUE + joueur.getPv() + Couleur.RESET + " PV");
+                    break;
                 default:
                     IO.println(" Choix invalide ");
-
-
+                    break;
             }
         }
     }
