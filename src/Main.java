@@ -54,7 +54,7 @@ void main() {
         }
     }
 
-    while (joueur.estVivant() || boss3 == false ) {
+    while (joueur.estVivant() && !boss3 ) {
 
         boolean choix_valide = false;
         while (!choix_valide) {
@@ -91,8 +91,11 @@ void main() {
                     if (Combat.lancer(joueur, ennemis1)) {
                         boss1 = true;
                         choix_valide = true;
-                        info_boss1 = "| 1 | Etage 1 | Vaicu                       | reward : Déjà récupérer         | avantage dev  |";
+                        info_boss1 = "| 1 | Etage 1 | Vaincu                       | reward : Déjà récupérer         | avantage dev  |";
                         info_nav = "Ou souhaitez vous aller maintenant ? ";
+                    }
+                    else {
+                        choix_valide = true;
                     }
                     break;
                 case "2":
@@ -108,8 +111,11 @@ void main() {
                     if (Combat.lancer(joueur, ennemis2)) {
                         boss2 = true;
                         choix_valide = true;
-                        info_boss2 = "| 2 | Etage 2 | Vaicu                       | reward : Déjà récupérer         |  avantage res |";
+                        info_boss2 = "| 2 | Etage 2 | Vaincu                       | reward : Déjà récupérer         |  avantage res |";
                         info_nav = "Ou souhaitez vous aller maintenant ? ";
+                    }
+                    else {
+                        choix_valide = true;
                     }
                     break;
                 case "3":
@@ -121,6 +127,9 @@ void main() {
                             boss3 = true;
                             choix_valide = true;
                             IO.println("Félicitation vous avez finis le jeu, vous pouvez maintenant mettre 20 à Marylou et Mylo");
+                        }
+                        else {
+                            choix_valide = true;
                         }
                         break;
                     }
