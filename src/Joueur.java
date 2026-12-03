@@ -56,13 +56,14 @@ public class Joueur extends Personnage {
         return quantite;
     }
 
-    // Achat à la cafétéria : false si pas assez de pièces ou stock max atteint
+    // Achète un item : renvoie true si l'achat a marché, false sinon
     public boolean acheterItem(Item item) {
-        if (pieces < item.getPrix() || getQuantiteItem(item) >= item.getQuantiteMax()) {
-            return false;
+        if (pieces < item.getPrix()) {
+            return false;   // pas assez d'argent
         }
-        pieces -= item.getPrix();
-        inventaire.add(item);
+
+        pieces = pieces - item.getPrix();   // paiment
+        inventaire.add(item);               // ajoute l'item à l'inventaire
         return true;
     }
 
@@ -83,23 +84,28 @@ public class Joueur extends Personnage {
         return true;
     }
 
-
     //pour l'équipement
-    // Achat au MyDil : le nouvel équipement REMPLACE l'ancien (non cumulable)
-    public boolean acheterEquipement(Equipement e) {
-        if (pieces < e.getPrix() || reliques < e.getNbReliques()) {
-            return false;
-        }
-        pieces -= e.getPrix();
-        reliques -= e.getNbReliques();
-        equipement = e;
 
-        int nouveauMax = (int) (classe.getPv() * e.getMultiplicateur());
-        int gain = nouveauMax - pvMax;
-        pvMax = nouveauMax;
-        pv = Math.max(1, Math.min(pv + gain, pvMax));
+    // Achète un équipement : le nouveau remplace l'ancien
+    public boolean acheterEquipement(Equipement e) {
+        if (pieces < e.getPrix()) {
+            return false;   // pas assez d'argent
+        }
+        pieces = pieces - e.getPrix();                         // paie
+
+        double ancienMulti = 1.0;        // 1 = aucun équipement
+        if (equipement != null) {
+            ancienMulti = equipement.getMultiplicateur();
+        }
+
+        pv = (int) (pv / ancienMulti * e.getMultiplicateur()); // les PV en cours augmentent selon l'équipement
+        pvMax = (int) (classe.getPv() * e.getMultiplicateur()); // les PV max augmentent selon l'équipement
+
+        equipement = e;                                        // remplace l'ancien
+
         return true;
     }
+
 
     // Ajoute des pièces après victoire combats
     public void gagnerPieces(int montant) {

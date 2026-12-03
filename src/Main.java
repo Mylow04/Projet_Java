@@ -23,7 +23,7 @@ void main() {
     IO.println(Couleur.RESET);
     //endregion
 
-    IO.println("Pour commencer veuillez choisir un pseudo : ");
+    IO.print("Pour commencer veuillez choisir un pseudo : ");
     String pseudo = scanner.nextLine();
 
     Joueur joueur = null;
@@ -88,7 +88,6 @@ void main() {
                     };
                     if (Combat.lancer(joueur, ennemis1)) {
                         boss1 = true;
-                        joueur.gagnerReliques(1);
                         choix_valide = true;
                         info_boss1 = "| 1 | Etage 1 | Vaicu                       | reward : Déjà récupérer         | avantage dev  |";
                         info_nav = "Ou souhaitez vous aller maintenant ? ";
@@ -106,7 +105,6 @@ void main() {
                     };
                     if (Combat.lancer(joueur, ennemis2)) {
                         boss2 = true;
-                        joueur.gagnerReliques(1);
                         choix_valide = true;
                         info_boss2 = "| 2 | Etage 2 | Vaicu                       | reward : Déjà récupérer         |  avantage res |";
                         info_nav = "Ou souhaitez vous aller maintenant ? ";
