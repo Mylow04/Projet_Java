@@ -8,7 +8,7 @@ void main() {
     boolean boss2 = false;
     boolean boss3 = false;
     String info_boss1 = "| 1 | Etage 1 | Boss 1  (NoSQL et SQL)      | reward : 100 pièces + 1 relique | avantage dev  |";
-    String info_boss2 = "| 2 | Etage 2 | Boss 2  (VMware et Docker)  | reward : 100 pièces + 1 relique |  avantage res |";
+    String info_boss2 = "| 2 | Etage 2 | Boss 2  (VMware et Docker)  | reward : 100 pièces + 1 relique | avantage infra|";
     String info_nav = "Vous entrez dans l'établissement , où souhaiter vous vous rendre ?";
     //endregion
 
@@ -45,7 +45,7 @@ void main() {
                 break;
             case "3":
                 joueur = new Joueur(pseudo ,Classe.NON_BTS );
-                joueur.gagnerPieces(30);
+                joueur.gagnerPieces(1000);
                 classe_valide = true;
                 IO.println("Vous avez intégré la classe NON_BTS, vous disposez d'aucun avantage");
                 break;

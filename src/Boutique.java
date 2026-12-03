@@ -31,13 +31,16 @@ public class Boutique {
                     "\n Vous avez " + joueur.getPieces() + " pièces !");
 
             if (joueur.getInventaire().isEmpty()) {
-                IO.println("Votre inventaire est "+ Couleur.BLUE + "vide" + Couleur.RESET);
+                IO.println("Votre inventaire est vide");
             } else {
+                java.util.ArrayList<Item> dejaAffiches = new java.util.ArrayList<>();
                 for (Item item : joueur.getInventaire()) {
+                    if (!dejaAffiches.contains(item)) {
+                        dejaAffiches.add(item);
                         IO.println("Vous avez " + Couleur.BLUE + joueur.getQuantiteItem(item) + "/" + item.getQuantiteMax() + " " + item.getNom() + Couleur.RESET );
                     }
                 }
-
+            }
 
             IO.println("\n Faites votre choix : ");
 
