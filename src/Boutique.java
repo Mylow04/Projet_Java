@@ -31,10 +31,10 @@ public class Boutique {
                     "\n Vous avez " + joueur.getPieces() + " pièces !");
 
             if (joueur.getInventaire().isEmpty()) {
-                IO.println("Votre inventaire est vide");
+                IO.println("Votre inventaire est "+ Couleur.BLUE + "vide" + Couleur.RESET);
             } else {
                 for (Item item : joueur.getInventaire()) {
-                        IO.println("Vous avez " + joueur.getQuantiteItem(item) + " / " + item.getQuantiteMax() + " " + item.getNom());
+                        IO.println("Vous avez " + Couleur.BLUE + joueur.getQuantiteItem(item) + "/" + item.getQuantiteMax() + " " + item.getNom() + Couleur.RESET );
                     }
                 }
 
@@ -82,10 +82,10 @@ public class Boutique {
                     "\n\n Vous avez " + joueur.getPieces() + " pièces et " + joueur.getRelique() + " reliques !");
 
             if (joueur.getEquipement() == null){
-                IO.println("Vous n'avez aucun équipement actuellement");
+                IO.println("Vous n'avez" + Couleur.BLUE + " aucun " + Couleur.RESET + "équipement actuellement");
             }
             else{
-                IO.println("Vous avec " + joueur.getEquipement() + " d'équipé actuellement, il vous confère un bonus de " + joueur.getEquipement().getMultiplicateur());
+                IO.println("Vous avec " + Couleur.BLUE + joueur.getEquipement().getNom() + Couleur.RESET + " d'équipé actuellement, il vous confère un bonus de" + Couleur.BLUE +" X" + joueur.getEquipement().getMultiplicateur() + Couleur.RESET + " sur vos PV et vos Dégats");
             }
             IO.println("\n Faites votre choix : ");
 
