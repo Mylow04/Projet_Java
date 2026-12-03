@@ -53,7 +53,6 @@ void main() {
         }
     }
 
-
     while (joueur.estVivant() && boss3 == false ) {
 
         boolean choix_valide = false;
@@ -71,6 +70,7 @@ void main() {
                     "\n | 4 | Cafette | Acheter des Items pour vous aider pendants vos combats                        |" +
                     "\n | 5 | MyDil   | Acheter des Equipements pour vous rendre plus fort                            |" +
                     "\n |---------------------------------------------------------------------------------------------|" +
+                    "\n | 6 | Stat   | Regarder combien de PV il vous reste                                           |" +
                     "\n Faites votre choix : ");
 
             String choix = scanner.nextLine();
@@ -132,10 +132,12 @@ void main() {
                 case "5":
                     Boutique.myDil(joueur);
                     break;
+                case "6":
+                    IO.println("Il vous reste : " + Couleur.BLUE + joueur.getPv() + Couleur.RESET + " PV");
+                    break;
                 default:
                     IO.println(" Choix invalide ");
-
-
+                    break;
             }
         }
     }
