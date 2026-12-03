@@ -15,11 +15,11 @@ public class Boutique {
     public static final Equipement CLAUDE  = new Equipement("Claude", 2.0, 50, 2);
 
     public static void cafeteria(Joueur joueur) {
-        System.out.println("Vous entrez dans la Cafeteria, et avancez vers les distributeurs");
+        IO.println("Vous entrez dans la Cafeteria, et avancez vers les distributeurs");
 
         boolean sortie = false;
         while (!sortie) {
-            System.out.println("\n Voici les choix : " +
+            IO.println("\n Voici les choix : " +
                     "\n |----------------------------------------------------------|" +
                     "\n | A1 | Clé USB    | (soigne 25 Pv)            | 50 pièces  |" +
                     "\n |----------------------------------------------------------|" +
@@ -43,23 +43,23 @@ public class Boutique {
                 case "A3":
                     acheterItem(joueur, USB_KILLER);
                     break;
-                case "RETOUR":
-                    System.out.println("Vous ressortez de la Cafeteria");
+                case "retour":
+                    IO.println("Vous ressortez de la Cafeteria");
                     sortie = true;
                     break;
                 default:
-                    System.out.println("Choix invalide");
+                    IO.println("Choix invalide");
                     break;
             }
         }
     }
 
     public static void myDil(Joueur joueur) {
-        System.out.println("Vous entrez dans Le MyDil, et Ivan vous accueil, il vous montre tout son attirail");
+        IO.println("Vous entrez dans Le MyDil, et Ivan vous accueil, il vous montre tout son attirail");
 
         boolean sortie = false;
         while (!sortie) {
-            System.out.println("\n Voici les choix : " +
+            IO.println("\n Voici les choix : " +
                     "\n |----------------------------------------------------------------------|" +
                     "\n | B1 | ChatGPT    | ×1.25  dégâts et PV max   | 25 pièces + 1 relique  |" +
                     "\n |----------------------------------------------------------------------|" +
@@ -83,12 +83,12 @@ public class Boutique {
                 case "B3":
                     acheterEquipement(joueur, CLAUDE);
                     break;
-                case "RETOUR":
-                    System.out.println("Vous ressortez du MyDil");
+                case "retour":
+                    IO.println("Vous ressortez du MyDil");
                     sortie = true;
                     break;
                 default:
-                    System.out.println("Choix invalide");
+                    IO.println("Choix invalide");
                     break;
             }
         }
@@ -96,17 +96,17 @@ public class Boutique {
 
     private static void acheterItem(Joueur joueur, Item item) {
         if (joueur.acheterItem(item)) {
-            System.out.println("Tu as acheté : " + item.getNom());
+            IO.println("Tu as acheté : " + item.getNom());
         } else {
-            System.out.println("Impossible : pas assez de pièces ou stock maximum atteint (" + item.getQuantiteMax() + ").");
+            IO.println("Impossible : pas assez de pièces ou stock maximum atteint (" + item.getQuantiteMax() + ").");
         }
     }
 
     private static void acheterEquipement(Joueur joueur, Equipement e) {
         if (joueur.acheterEquipement(e)) {
-            System.out.println("Tu équipes " + e.getNom() + " ! PV max : " + joueur.getPvMax());
+            IO.println("Tu équipes " + e.getNom() + " ! PV max : " + joueur.getPvMax());
         } else {
-            System.out.println("Pas assez de pièces ou de reliques pour cet équipement.");
+            IO.println("Pas assez de pièces ou de reliques pour cet équipement.");
         }
     }
 }
