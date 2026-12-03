@@ -93,11 +93,11 @@ public class Joueur extends Personnage {
 
     // Achète un équipement : le nouveau remplace l'ancien
     public boolean acheterEquipement(Equipement e) {
-        if (pieces < e.getPrix()) {
-            IO.println("Vous n'avez pas asser d'argent ou de Relique");
-            return false;   // pas assez d'argent
+        if (pieces < e.getPrix() || reliques < e.getNbReliques()) {
+            return false;   // pas assez d'argent ou de reliques
         }
         pieces = pieces - e.getPrix();                         // paie
+        reliques = reliques - e.getNbReliques();
 
         double ancienMulti = 1.0;        // 1 = aucun équipement
         if (equipement != null) {
