@@ -53,6 +53,11 @@ public class Combat {
         }
 
         if (joueur.estVivant()) {
+            for (Ennemi e : ennemis) {
+                int recompense = e.getRecompense();
+                joueur.gagnerPieces(recompense);
+            }
+            joueur.gagnerReliques(1);
             System.out.println(Couleur.YELLOW +"\nVictoire ! Vous avez vaincu tous vos ennemis" + Couleur.RESET);
             return true;
         }

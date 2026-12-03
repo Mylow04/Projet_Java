@@ -4,7 +4,7 @@ public abstract class Personnage {
     protected int pv;
     protected int pvMax;
 
-    public Personnage(String nom, int pvMax) {
+    public Personnage(String nom,int pvMax) {
         this.nom = nom;
         this.pvMax = pvMax;
         this.pv = pvMax;
