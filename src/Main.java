@@ -30,30 +30,31 @@ void main() {
 
     boolean classe_valide = false;
     while (!classe_valide) {
-        IO.println("Quelle classe souhaiter vous ? 1 - BTS_DEV / 2 - BTS_INFRA/ 3 - NON_BTS ");
+        IO.println("Quelle classe souhaitez vous ? 1 - BTS_DEV / 2 - BTS_INFRA/ 3 - NON_BTS ");
         String c = scanner.nextLine();
         switch (c){
             case "1":
                 joueur = new Joueur(pseudo ,Classe.BTS_DEV );
                 classe_valide = true;
-                IO.println("Vous avez intégrer la classe BTS_DEV, vous disposé d'un avantage contre les Boss de l'étage 1 mais attention à ceux de l'étage 2");
+                IO.println("Vous avez intégré la classe BTS_DEV, vous disposez d'un avantage contre les Boss de l'étage 1 mais attention à ceux de l'étage 2");
                 break;
             case "2":
                 joueur = new Joueur(pseudo ,Classe.BTS_INFRA );
                 classe_valide = true;
-                IO.println("Vous avez intégrer la classe BTS_INFRA, vous disposé d'un avantage contre les Boss de l'étage 2 mais attention à ceux de l'étage 1");
+                IO.println("Vous avez intégrer la classe BTS_INFRA, vous disposez d'un avantage contre les Boss de l'étage 2 mais attention à ceux de l'étage 1");
                 break;
             case "3":
                 joueur = new Joueur(pseudo ,Classe.NON_BTS );
+                joueur.gagnerPieces(30);
                 classe_valide = true;
-                IO.println("Vous avez intégrer la classe NOn_BTS, vous disposé d'aucun avantage");
+                IO.println("Vous avez intégré la classe NON_BTS, vous disposez d'aucun avantage");
                 break;
             default:
                 IO.println(" Classe invalide ");
         }
     }
 
-    while (joueur.estVivant() && boss3 == false ) {
+    while (joueur.estVivant() || boss3 == false ) {
 
         boolean choix_valide = false;
         while (!choix_valide) {
@@ -71,6 +72,7 @@ void main() {
                     "\n | 5 | MyDil   | Acheter des Equipements pour vous rendre plus fort                            |" +
                     "\n |---------------------------------------------------------------------------------------------|" +
                     "\n | 6 | Stat   | Regarder combien de PV il vous reste et consulter votre inventaire             |" +
+                    "\n |---------------------------------------------------------------------------------------------|" +
                     "\n Faites votre choix : ");
 
             String choix = scanner.nextLine();
@@ -134,23 +136,23 @@ void main() {
                     break;
                 case "6":
                     // PV
-                    IO.println("Il vous reste : " + Couleur.BLUE + joueur.getPv() + Couleur.RESET + " PV");
+                    IO.println("Il vous reste : " + Couleur.BLUE + joueur.getPv() + "/" + joueur.getPvMax() + Couleur.RESET + " PV");
 
                     // Inventaire
                     if (joueur.getInventaire().isEmpty()) {
-                        IO.println("Votre inventaire est vide");
+                        IO.println("Votre inventaire est "+ Couleur.BLUE + "vide" + Couleur.RESET);
                     } else {
                         for (Item item : joueur.getInventaire()) {
-                            IO.println("Vous avez " + joueur.getQuantiteItem(item) + " / " + item.getQuantiteMax() + " " + item.getNom());
+                            IO.println("Vous avez " + Couleur.BLUE + joueur.getQuantiteItem(item) + "/" + item.getQuantiteMax() + " " + item.getNom() + Couleur.RESET );
                         }
                     }
 
                     //Equipement
                     if (joueur.getEquipement() == null){
-                        IO.println("Vous n'avez aucun équipement actuellement");
+                        IO.println("Vous n'avez" + Couleur.BLUE + " aucun " + Couleur.RESET + "équipement actuellement");
                     }
                     else{
-                        IO.println("Vous avec " + joueur.getEquipement() + " d'équipé actuellement, il vous confère un bonus de " + joueur.getEquipement().getMultiplicateur());
+                        IO.println("Vous avec " + Couleur.BLUE + joueur.getEquipement().getNom() + Couleur.RESET + " d'équipé actuellement, il vous confère un bonus de" + Couleur.BLUE +" X" + joueur.getEquipement().getMultiplicateur() + Couleur.RESET + " sur vos PV et vos Dégats");
                     }
 
                     break;
