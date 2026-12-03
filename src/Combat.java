@@ -16,7 +16,7 @@ public class Combat {
             System.out.println(Couleur.BLUE + joueur + Couleur.RESET);
             for (Ennemi e : ennemis) {
                 if (e.estVivant()) {
-                    System.out.println(Couleur.RED + " "  + e + Couleur.RESET);
+                    System.out.println(Couleur.PURPLE + " "  + e + Couleur.RESET);
                 }
             }
 
@@ -48,21 +48,21 @@ public class Combat {
             if (ennemisRestants(ennemis)) {
                 Ennemi attaquant = ennemiAuHasard(ennemis);
                 int degats = attaquant.attaquer(joueur);
-                System.out.println(attaquant.getNom() + " utilise " + attaquant.getNomAttaque() + " : -" + degats + " PV");
+                System.out.println(Couleur.BRIGHT_PURPLE + attaquant.getNom() + " vous inflige " + attaquant.getNomAttaque() + " : -" + degats + " PV" + Couleur.RESET);
             }
         }
 
         if (joueur.estVivant()) {
-            System.out.println("\nVictoire ! Vous avez vaincu tous vos ennemis");
+            System.out.println(Couleur.YELLOW +"\nVictoire ! Vous avez vaincu tous vos ennemis" + Couleur.RESET);
             return true;
         }
-        System.out.println("\nGame Over...");
+        System.out.println( Couleur.RED +"\nGame Over..." + Couleur.RESET);
         return false;
     }
 
     private static void afficherCoup(Joueur joueur, Attaque attaque, Ennemi cible) {
         int degats = joueur.calculerDegats(attaque, cible);
-        System.out.println(Couleur.BG_RED + attaque.getNom() + " sur " + cible.getNom() + " : -" + degats + " PV" + Couleur.RESET);
+        System.out.println(Couleur.CYAN + attaque.getNom() + " sur " + cible.getNom() + " : -" + degats + " PV" + Couleur.RESET);
     }
 
     // Un seul ennemi vivant : pas de choix. Sinon on demande lequel viser.
