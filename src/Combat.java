@@ -31,10 +31,10 @@ public class Combat {
                         if (joueur.getInventaire().isEmpty()) {
                             IO.println("Votre inventaire est vide, vous ne pouvez rien faire. Courage :)");
                         } else {
-                            Item item = choisirItem(scanner, joueur, joueur.getInventaire().toArray(new Item[0]));
-                            if (item != null) {   // null = le joueur a tapé 0
+                            Item item = choisirItem(scanner, joueur, joueur.getInventaire().stream().distinct().toArray(Item[]::new));                            if (item != null) {   // null = le joueur a tapé 0
                                 System.out.println("Vous utilisez : " + item.getNom());
                                 joueur.utiliserItem(item);
+                                System.out.println(Couleur.BLUE + joueur + Couleur.RESET);
                             }
                         }
                         reponseValide = true;
