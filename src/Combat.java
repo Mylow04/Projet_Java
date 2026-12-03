@@ -22,30 +22,33 @@ public class Combat {
 
             // Tour du joueur item (facultatif) puis attaque (on redemande tant que le choix est invalide)
             boolean reponseValide = false;
-            while (!reponseValide) {
-                System.out.print("Voulez-vous utiliser un item ? (o/n) ");
-                String choixItem = scanner.nextLine().trim();
+            if (joueur.getInventaire().toArray().length > 0){
+                while (!reponseValide) {
+                    System.out.print("Voulez-vous utiliser un item ? (o/n) ");
+                    String choixItem = scanner.nextLine().trim();
 
-                switch (choixItem) {
-                    case "o":
-                        if (joueur.getInventaire().isEmpty()) {
-                            IO.println("Votre inventaire est vide, vous ne pouvez rien faire. Courage :)");
-                        } else {
-                            Item item = choisirItem(scanner, joueur, joueur.getInventaire().stream().distinct().toArray(Item[]::new));                            if (item != null) {   // null = le joueur a tapé 0
-                                System.out.println("Vous utilisez : " + item.getNom());
-                                joueur.utiliserItem(item);
-                                System.out.println(Couleur.BLUE + joueur + Couleur.RESET);
+                    switch (choixItem) {
+                        case "o":
+                            if (joueur.getInventaire().isEmpty()) {
+                                IO.println("Votre inventaire est vide, vous ne pouvez rien faire. Courage :)");
+                            } else {
+                                Item item = choisirItem(scanner, joueur, joueur.getInventaire().stream().distinct().toArray(Item[]::new));                            if (item != null) {   // null = le joueur a tapé 0
+                                    System.out.println("Vous utilisez : " + item.getNom());
+                                    joueur.utiliserItem(item);
+                                    System.out.println(Couleur.BLUE + joueur + Couleur.RESET);
+                                }
                             }
-                        }
-                        reponseValide = true;
-                        break;
-                    case "n":
-                        reponseValide = true;
-                        break;
-                    default:
-                        System.out.println("Choix invalide");
+                            reponseValide = true;
+                            break;
+                        case "n":
+                            reponseValide = true;
+                            break;
+                        default:
+                            System.out.println("Choix invalide");
+                    }
                 }
             }
+
 
 
             boolean choixValide = false;
