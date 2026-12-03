@@ -59,11 +59,11 @@ public class Joueur extends Personnage {
     // Achète un item : renvoie true si l'achat a marché, false sinon
     public boolean acheterItem(Item item) {
         if (pieces < item.getPrix()) {
-            IO.println("Vous n'avez pas asser d'argent !");
+            IO.println(Couleur.RED +"Vous n'avez pas asser d'argent !" + Couleur.RESET);
             return false;   // pas assez d'argent
         }
         if ( getQuantiteItem(item) + 1 > item.getQuantiteMax()){
-            IO.println("Vous ne pouvez pas avoir plus d'exemplaire de cette item à la fois");
+            IO.println(Couleur.ORANGE +"Vous ne pouvez pas avoir plus d'exemplaire de cette item à la fois" + Couleur.RESET);
             return false;  // limite atteinte
         }
 
