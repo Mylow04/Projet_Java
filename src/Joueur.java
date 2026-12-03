@@ -59,7 +59,12 @@ public class Joueur extends Personnage {
     // Achète un item : renvoie true si l'achat a marché, false sinon
     public boolean acheterItem(Item item) {
         if (pieces < item.getPrix()) {
+            IO.println("Vous n'avez pas asser d'argent !");
             return false;   // pas assez d'argent
+        }
+        if ( getQuantiteItem(item) + 1 > item.getQuantiteMax()){
+            IO.println("Vous ne pouvez pas avoir plus d'exemplaire de cette item à la fois");
+            return false;  // limite atteinte
         }
 
         pieces = pieces - item.getPrix();   // paiment
@@ -89,6 +94,7 @@ public class Joueur extends Personnage {
     // Achète un équipement : le nouveau remplace l'ancien
     public boolean acheterEquipement(Equipement e) {
         if (pieces < e.getPrix()) {
+            IO.println("Vous n'avez pas asser d'argent ou de Relique");
             return false;   // pas assez d'argent
         }
         pieces = pieces - e.getPrix();                         // paie
