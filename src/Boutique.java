@@ -2,12 +2,10 @@ import java.util.Scanner;
 
 public class Boutique {
     static Scanner scanner = new Scanner(System.in);
-
     // Items de la cafétéria (nom, type, valeur, prix en pièces, quantité max)
     public static final Item CLE_USB    = new Item("Clé USB", TypeItem.SOIN, 25, 50, 3);
     public static final Item DISQUE_DUR = new Item("Disque Dur", TypeItem.SOIN, 100, 150, 1);
     public static final Item USB_KILLER = new Item("USB Killer", TypeItem.BOOST_X2, 0, 100, 3);
-    public static final Item[] ITEMS = {CLE_USB, DISQUE_DUR, USB_KILLER};
 
     // Équipements du MyDil (nom, multiplicateur, pièces, reliques)
     public static final Equipement CHATGPT = new Equipement("ChatGPT", 1.25, 25, 1);
@@ -28,20 +26,32 @@ public class Boutique {
                     "\n | A3 | USB Killer | (dégats x2 prochain tour) | 100 pièces |" +
                     "\n |----------------------------------------------------------|" +
                     "\n [--------------- Tapez retour pour sortir -----------------]" +
-                    "\n\n Vous avez " + joueur.getPieces() + " pièces !" +
-                    "\n Faites votre choix : ");
+
+
+                    "\n Vous avez " + joueur.getPieces() + " pièces !");
+
+            if (joueur.getInventaire().isEmpty()) {
+                IO.println("Votre inventaire est vide");
+            } else {
+                for (Item item : joueur.getInventaire()) {
+                        IO.println("Vous avez " + joueur.getQuantiteItem(item) + " / " + item.getQuantiteMax() + " " + item.getNom());
+                    }
+                }
+
+
+            IO.println("\n Faites votre choix : ");
 
             String choix = scanner.nextLine();
 
             switch (choix) {
                 case "A1":
-                    acheterItem(joueur, CLE_USB);
+                    joueur.acheterItem(CLE_USB);
                     break;
                 case "A2":
-                    acheterItem(joueur, DISQUE_DUR);
+                    joueur.acheterItem(DISQUE_DUR);
                     break;
                 case "A3":
-                    acheterItem(joueur, USB_KILLER);
+                    joueur.acheterItem(USB_KILLER);
                     break;
                 case "retour":
                     IO.println("Vous ressortez de la Cafeteria");
@@ -53,6 +63,7 @@ public class Boutique {
             }
         }
     }
+
 
     public static void myDil(Joueur joueur) {
         IO.println("Vous entrez dans Le MyDil, et Ivan vous accueil, il vous montre tout son attirail");
@@ -68,20 +79,27 @@ public class Boutique {
                     "\n | B3 | Claude     | ×2     dégâts et PV max   | 50 pièces + 2 reliques |" +
                     "\n |----------------------------------------------------------------------|" +
                     "\n [----------------------- Tapez retour pour sortir ---------------------]" +
-                    "\n\n Vous avez " + joueur.getPieces() + " pièces et " + joueur.getRelique() + " reliques !" +
-                    "\n Faites votre choix : ");
+                    "\n\n Vous avez " + joueur.getPieces() + " pièces et " + joueur.getRelique() + " reliques !");
+
+            if (joueur.getEquipement() == null){
+                IO.println("Vous n'avez aucun équipement actuellement");
+            }
+            else{
+                IO.println("Vous avec " + joueur.getEquipement() + " d'équipé actuellement, il vous confère un bonus de " + joueur.getEquipement().getMultiplicateur());
+            }
+            IO.println("\n Faites votre choix : ");
 
             String choix = scanner.nextLine();
 
             switch (choix) {
                 case "B1":
-                    acheterEquipement(joueur, CHATGPT);
+                    joueur.acheterEquipement(CHATGPT);
                     break;
                 case "B2":
-                    acheterEquipement(joueur, GEMINI);
+                    joueur.acheterEquipement(GEMINI);
                     break;
                 case "B3":
-                    acheterEquipement(joueur, CLAUDE);
+                    joueur.acheterEquipement(CLAUDE);
                     break;
                 case "retour":
                     IO.println("Vous ressortez du MyDil");
@@ -91,22 +109,6 @@ public class Boutique {
                     IO.println("Choix invalide");
                     break;
             }
-        }
-    }
-
-    private static void acheterItem(Joueur joueur, Item item) {
-        if (joueur.acheterItem(item)) {
-            IO.println("Tu as acheté : " + item.getNom());
-        } else {
-            IO.println("Impossible : pas assez de pièces ou stock maximum atteint (" + item.getQuantiteMax() + ").");
-        }
-    }
-
-    private static void acheterEquipement(Joueur joueur, Equipement e) {
-        if (joueur.acheterEquipement(e)) {
-            IO.println("Tu équipes " + e.getNom() + " ! PV max : " + joueur.getPvMax());
-        } else {
-            IO.println("Pas assez de pièces ou de reliques pour cet équipement.");
         }
     }
 }

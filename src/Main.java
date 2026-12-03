@@ -23,7 +23,7 @@ void main() {
     IO.println(Couleur.RESET);
     //endregion
 
-    IO.println("Pour commencer veuillez choisir un pseudo : ");
+    IO.print("Pour commencer veuillez choisir un pseudo : ");
     String pseudo = scanner.nextLine();
 
     Joueur joueur = null;
@@ -70,7 +70,7 @@ void main() {
                     "\n | 4 | Cafette | Acheter des Items pour vous aider pendants vos combats                        |" +
                     "\n | 5 | MyDil   | Acheter des Equipements pour vous rendre plus fort                            |" +
                     "\n |---------------------------------------------------------------------------------------------|" +
-                    "\n | 6 | Stat   | Regarder combien de PV il vous reste                                           |" +
+                    "\n | 6 | Stat   | Regarder combien de PV il vous reste et consulter votre inventaire             |" +
                     "\n Faites votre choix : ");
 
             String choix = scanner.nextLine();
@@ -133,7 +133,26 @@ void main() {
                     Boutique.myDil(joueur);
                     break;
                 case "6":
+                    // PV
                     IO.println("Il vous reste : " + Couleur.BLUE + joueur.getPv() + Couleur.RESET + " PV");
+
+                    // Inventaire
+                    if (joueur.getInventaire().isEmpty()) {
+                        IO.println("Votre inventaire est vide");
+                    } else {
+                        for (Item item : joueur.getInventaire()) {
+                            IO.println("Vous avez " + joueur.getQuantiteItem(item) + " / " + item.getQuantiteMax() + " " + item.getNom());
+                        }
+                    }
+
+                    //Equipement
+                    if (joueur.getEquipement() == null){
+                        IO.println("Vous n'avez aucun équipement actuellement");
+                    }
+                    else{
+                        IO.println("Vous avec " + joueur.getEquipement() + " d'équipé actuellement, il vous confère un bonus de " + joueur.getEquipement().getMultiplicateur());
+                    }
+
                     break;
                 default:
                     IO.println(" Choix invalide ");

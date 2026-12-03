@@ -124,6 +124,10 @@ public class Joueur extends Personnage {
         return reliques;
     }
 
+    public ArrayList<Item> getInventaire() {
+        return inventaire;
+    }
+
     public Equipement getEquipement() {
         return equipement;
     }
